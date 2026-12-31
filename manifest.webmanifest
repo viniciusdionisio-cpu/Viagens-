@@ -1,0 +1,10 @@
+{
+ "name": "Controle de viagens",
+ "short_name": "Viagens",
+ "lang": "pt-BR",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0d4f7c",
+ "theme_color": "#0d4f7c"
+}
