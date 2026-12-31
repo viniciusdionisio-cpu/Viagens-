@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Controle de viagens</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0d4f7c">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Viagens"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" id="ico"><link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;500;600&display=swap">
+</head><body>
+<div id="s-viagem">
+<header id="top" data-ceu="dia"><div class="in">
+<div id="cab"><h1>Controle de viagens</h1><button id="mot">Motorista</button></div>
+<p id="est" role="status">Carregando…</p>
+<div id="rel" class="n">0</div>
+<button id="ir" disabled>Iniciar viagem</button>
+<div id="inst" hidden>Antes de anotar viagens, instale: toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”. Use sempre pelo ícone.</div>
+<div id="dup" hidden></div><button id="ass" hidden></button>
+<div id="usi" class="b" hidden><button id="uc"></button><button id="us"></button></div>
+<div id="rap"><button id="abast"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 7h4v4H7zM14 12h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>Abastecer</button><button id="ult" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v11H2zM13 10h4.500l3.500 3.500V17h-8z"/><circle cx="6.500" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Última viagem</button><button id="queb" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 7.500a5 5 0 0 1-6.800 5.800L7 20a2.100 2.100 0 0 1-3-3l6.700-6.700A5 5 0 0 1 16.500 3.500l-2.800 2.800.6 3.400 3.400.6z"/></svg><span id="qt">Quebra</span></button><button id="det" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Peso e dados</button></div>
+<p id="sync"></p></div>
+<canvas id="cena" role="img" aria-label="Caminhão canavieiro branco com duas carretas amarelas na estrada de terra. Toque para buzinar."></canvas></header>
+<section id="hoje" class="in"><h2>Seu dia</h2><dl id="hn"></dl>
+<div id="dia" role="img" aria-label="Linha do dia com viagens e abastecimentos"></div><div id="hrs"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div>
+<div id="leg"><span style="--c:var(--viag)">Viagem</span><span style="--c:var(--link)">Com quebra</span><span style="--c:var(--diesel)">Abastecimento</span></div><button id="ver">Ver todas as viagens</button></section>
+</div>
+<main id="s-dados" class="in" hidden><h1 id="tit">Resumo</h1><div id="per" role="group" aria-label="Período"></div>
+<section id="res"><dl id="nums"></dl><figure id="graf"><figcaption></figcaption><div id="bar"></div></figure><div id="pm"></div><button id="cop">Copiar resumo</button>
+<div id="bk"><h2>Cópia de segurança</h2><p>As viagens ficam só neste celular. Salve uma cópia de vez em quando para não perder nada se trocar de aparelho.</p><p id="bk_d"></p><div class="b"><button id="bk_s" class="ok">Salvar cópia</button><label>Recuperar cópia<input id="bk_r" type="file" accept=".json,application/json"></label></div><p id="off" role="status"></p></div></section>
+<section id="hist"><p id="vazio" hidden></p><div id="lista"></div><button id="mais" hidden>Mostrar mais</button></section></main>
+<nav id="nav" aria-label="Telas"><div><button data-t="viagem" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v11H2zM13 10h4.500l3.500 3.500V17h-8z"/><circle cx="6.500" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Viagem</button><button data-t="resumo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H2"/></svg>Resumo</button><button data-t="historico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.200"/><circle cx="4" cy="12" r="1.200"/><circle cx="4" cy="18" r="1.200"/></svg>Histórico</button></div></nav>
+<dialog id="dd" aria-labelledby="d_tit"><h2 id="d_tit" tabindex="-1" autofocus></h2><p id="d_dia"></p><div id="d_dur" class="n"></div><h3>O que aconteceu</h3><div id="d_ev"></div><dl id="d_l"></dl>
+<button id="d_cop">Mandar resumo no WhatsApp</button><label id="d_man" hidden>Segure o dedo no texto para copiar<textarea id="d_txt" rows="8" readonly></textarea></label>
+<div class="b"><button id="d_ed" class="ok">Editar</button><button id="d_exc">Excluir</button></div><button id="d_x">Fechar</button></dialog>
+<dialog id="dv" aria-labelledby="tv"><form id="fv" novalidate><h2 id="tv">Viagem</h2>
+<label>Motorista<select id="v_mot"></select></label><div class="lc" data-p="v"><div>Onde começou a viagem?</div><div class="b ch" role="group" aria-label="Local"><button type="button" data-l="roca">Roça</button><button type="button" data-l="usina">Usina</button></div><div class="es" hidden><div>Como estava o caminhão?</div><div class="ch op" role="group" aria-label="Situação"></div></div><input type="hidden" hidden id="v_loc"><input type="hidden" hidden id="v_est"></div><label id="v_lp">Peso da cana em toneladas (opcional)<input id="v_peso" inputmode="decimal" autocomplete="off" placeholder="Ex.: 74,350"><span class="pv"></span></label><label>Destino ou fazenda (opcional)<input id="v_dest" autocomplete="off"></label>
+<label>Início<input id="v_ini" type="datetime-local"></label>
+<label>Chegada na usina (opcional)<input id="v_uc" type="datetime-local"></label>
+<label>Saída da usina (opcional)<input id="v_us" type="datetime-local"></label>
+<label id="lfim">Fim<input id="v_fim" type="datetime-local"></label>
+<div class="d"><label>Km inicial (opcional)<input id="v_k1" inputmode="decimal" autocomplete="off"></label><label>Km final (opcional)<input id="v_k2" inputmode="decimal" autocomplete="off"></label></div>
+<div>Teve quebra nessa viagem?</div><div class="seg" data-p="v"><div class="b" role="group" aria-label="Teve quebra"><button type="button" data-q="nao">Não teve</button><button type="button" data-q="sim">Teve quebra</button></div><input type="hidden" hidden id="v_q"><label>O que quebrou e o que foi feito<textarea id="v_txt" rows="4" placeholder="Ex.: estourou pneu da 2ª carreta, trocado no local"></textarea></label></div><p class="err" role="alert"></p><div class="b"><button type="button" class="x">Cancelar</button><button class="ok">Salvar</button></div><button type="button" class="del">Excluir viagem</button></form></dialog>
+<dialog id="dq" aria-labelledby="tq"><form id="fq" novalidate><h2 id="tq">Quebra na viagem</h2><label id="q_lp">Peso da cana em toneladas (opcional)<input id="q_peso" inputmode="decimal" autocomplete="off" placeholder="Ex.: 74,350"><span class="pv"></span></label><div>Teve quebra nessa viagem?</div><div class="seg" data-p="q"><div class="b" role="group" aria-label="Teve quebra"><button type="button" data-q="nao">Não teve</button><button type="button" data-q="sim">Teve quebra</button></div><input type="hidden" hidden id="q_q"><label>O que quebrou e o que foi feito<textarea id="q_txt" rows="4" placeholder="Ex.: estourou pneu da 2ª carreta, trocado no local"></textarea></label></div><p class="err" role="alert"></p><div class="b"><button type="button" class="x">Agora não</button><button class="ok">Salvar</button></div></form></dialog>
+<dialog id="ds" aria-labelledby="ts"><form id="fs" novalidate><h2 id="ts">Iniciar viagem</h2><label>Motorista<select id="s_mot"></select></label><div class="lc" data-p="s"><div>Onde começou a viagem?</div><div class="b ch" role="group" aria-label="Local"><button type="button" data-l="roca">Roça</button><button type="button" data-l="usina">Usina</button></div><div class="es" hidden><div>Como estava o caminhão?</div><div class="ch op" role="group" aria-label="Situação"></div></div><input type="hidden" hidden id="s_loc"><input type="hidden" hidden id="s_est"></div><label id="s_lp">Peso da cana em toneladas (pode informar depois)<input id="s_peso" inputmode="decimal" autocomplete="off" placeholder="Ex.: 74,350"><span class="pv"></span></label><p class="err" role="alert"></p><div class="b"><button type="button" class="x">Cancelar</button><button class="ok">Iniciar agora</button></div></form></dialog>
+<dialog id="dm" aria-labelledby="tm"><form id="fm" novalidate><h2 id="tm">Quem está dirigindo?</h2><div id="m_l"></div><label>Nome do motorista<input id="m_n" autocomplete="off" maxlength="40"></label><p class="err" role="alert"></p><div class="b"><button type="button" id="m_f">Fechar</button><button class="ok">Adicionar</button></div></form></dialog>
+<dialog id="da" aria-labelledby="ta"><form id="fa" novalidate><h2 id="ta">Abastecimento</h2>
+<div class="d"><label>Litros<input id="a_lit" inputmode="decimal" autocomplete="off" placeholder="300"></label><label>Valor do litro (R$)<input id="a_pre" inputmode="decimal" autocomplete="off" placeholder="0,00"></label></div>
+<div>Gasto do abastecimento</div><p id="total" class="n">R$ 0,00</p>
+<label>Posto (opcional)<input id="a_posto" autocomplete="off"></label>
+<label>Data e hora (vazio = agora)<input id="a_em" type="datetime-local"></label>
+<p class="err" role="alert"></p><div class="b"><button type="button" class="x">Cancelar</button><button class="ok">Salvar</button></div><button type="button" class="del">Excluir abastecimento</button></form></dialog>
+<div id="toast" role="status" hidden><span></span><button>Desfazer</button></div>
+<script src="cena.js"></script>
+<script src="app.js"></script>
+</body></html>
